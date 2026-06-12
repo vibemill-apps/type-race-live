@@ -1,0 +1,221 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0a;
+    color: #00ff41;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#app {
+    width: 800px;
+    max-width: 90%;
+    text-align: center;
+    padding: 20px;
+    border: 2px solid #00ff41;
+    border-radius: 8px;
+    background: #111;
+}
+
+.title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #00ff41;
+}
+
+#difficulty-select {
+    margin-bottom: 20px;
+}
+
+#difficulty-select label {
+    font-size: 1.2rem;
+    margin-right: 10px;
+}
+
+#difficulty-select select {
+    background: #222;
+    color: #00ff41;
+    border: 1px solid #00ff41;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+#difficulty-select button {
+    background: #00ff41;
+    color: #111;
+    border: none;
+    padding: 8px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+#difficulty-select button:hover {
+    background: #00cc33;
+}
+
+#game-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#passage-display {
+    background: #1a1a1a;
+    border: 1px solid #00ff41;
+    padding: 15px;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    text-align: left;
+    min-height: 60px;
+    word-break: break-word;
+}
+
+#passage-display .correct {
+    color: #00ff41;
+}
+
+#passage-display .incorrect {
+    color: #ff0044;
+    background: rgba(255,0,68,0.2);
+}
+
+#passage-display .current {
+    background: #00ff41;
+    color: #111;
+}
+
+#input-box {
+    background: #1a1a1a;
+    border: 2px solid #00ff41;
+    color: #00ff41;
+    font-family: inherit;
+    font-size: 1.1rem;
+    padding: 10px;
+    resize: none;
+    height: 80px;
+    width: 100%;
+}
+
+#input-box:focus {
+    outline: none;
+    border-color: #00ff41;
+    box-shadow: 0 0 10px #00ff41;
+}
+
+#progress-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.racer-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.racer-progress .label {
+    width: 120px;
+    text-align: right;
+    font-size: 0.9rem;
+}
+
+.racer-progress .bar-container {
+    flex: 1;
+    height: 20px;
+    background: #222;
+    border: 1px solid #00ff41;
+    position: relative;
+}
+
+.racer-progress .bar-fill {
+    height: 100%;
+    background: #00ff41;
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.racer-progress .bar-fill.player {
+    background: #00ccff;
+}
+
+.racer-progress .bar-fill.ai {
+    background: #ff6600;
+}
+
+#stats {
+    display: flex;
+    justify-content: space-around;
+    font-size: 1rem;
+}
+
+#game-over-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#game-over-modal {
+    background: #111;
+    border: 2px solid #00ff41;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+}
+
+#game-over-modal h2 {
+    margin-bottom: 10px;
+}
+
+#game-over-modal input {
+    background: #222;
+    color: #00ff41;
+    border: 1px solid #00ff41;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    margin: 10px 0;
+}
+
+#game-over-modal button {
+    background: #00ff41;
+    color: #111;
+    border: none;
+    padding: 8px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 5px;
+    font-weight: bold;
+}
+
+#game-over-modal button:hover {
+    background: #00cc33;
+}
+
+#leaderboard-list {
+    list-style: decimal;
+    text-align: left;
+    margin: 10px auto;
+    max-width: 300px;
+}
+
+#leaderboard-list li {
+    padding: 2px 0;
+}
