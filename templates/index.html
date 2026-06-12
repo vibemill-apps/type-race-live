@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeRacer Turbo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='game.css') }}">
+</head>
+<body>
+    <div id="app">
+        <h1 class="title">⌨️ TypeRacer Turbo</h1>
+        <div id="difficulty-select">
+            <label>Choose passage type:</label>
+            <select id="difficulty">
+                <option value="classic">Classic Literature</option>
+                <option value="code">Code Snippets</option>
+                <option value="lyrics">Song Lyrics</option>
+                <option value="memes">Memes</option>
+            </select>
+            <button id="start-btn">Start Race</button>
+        </div>
+        <div id="game-area" style="display:none;">
+            <div id="passage-display"></div>
+            <textarea id="input-box" placeholder="Type here..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+            <div id="progress-bars"></div>
+            <div id="stats">
+                <span>WPM: <span id="wpm">0</span></span>
+                <span>Accuracy: <span id="accuracy">100</span>%</span>
+            </div>
+        </div>
+        <div id="game-over-overlay" style="display:none;">
+            <div id="game-over-modal">
+                <h2 id="result-text"></h2>
+                <p id="final-stats"></p>
+                <div id="name-entry">
+                    <label>Enter your name:</label>
+                    <input type="text" id="player-name" maxlength="20" placeholder="Anonymous">
+                    <button id="save-score-btn">Save Score</button>
+                </div>
+                <button id="restart-btn">Play Again</button>
+                <h3>Leaderboard</h3>
+                <ol id="leaderboard-list"></ol>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
+<!-- nudge -->
